@@ -1,0 +1,66 @@
+/* ===== BRAND VARIABLES ===== */
+:root {
+  --onyx: #171717;
+  --ivory: #F7F3EB;
+  --gold: #C6A56B;
+  --taupe: #B7A99A;
+
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "DM Sans", sans-serif;
+
+  --transition: 0.3s ease;
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--ivory);
+  color: var(--onyx);
+  line-height: 1.6;
+}
+
+/* ===== BASE ELEMENTS ===== */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background-color: var(--onyx);
+  color: var(--ivory);
+  letter-spacing: 1px;
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background-color: var(--gold);
+  color: var(--onyx);
+}
