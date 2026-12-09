@@ -50,17 +50,127 @@ ul {
   list-style: none;
 }
 
-/* ===== BUTTON ===== */
-.btn {
+/* ===== HEADER ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background-color: var(--ivory);
+  border-bottom: 1px solid var(--taupe);
+}
+
+.site-logo {
+  color: var(--onyx);
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-nav a {
+  position: relative;
+  color: var(--onyx);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.site-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 1px;
+  background-color: var(--gold);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: var(--transition);
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ===== BUTTONS ===== */
+.button {
   display: inline-block;
   padding: 14px 32px;
   background-color: var(--onyx);
   color: var(--ivory);
+  border: 1px solid var(--onyx);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
   letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
   transition: var(--transition);
 }
 
-.btn:hover {
+.button:hover {
   background-color: var(--gold);
+  border-color: var(--gold);
   color: var(--onyx);
+}
+
+/* Quieter button (Clear Cart) */
+.button-secondary {
+  background-color: transparent;
+  color: var(--onyx);
+}
+
+.button-secondary:hover {
+  background-color: var(--onyx);
+  border-color: var(--onyx);
+  color: var(--ivory);
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background-color: var(--onyx);
+  color: var(--ivory);
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.footer-nav a,
+.whatsapp-link {
+  color: var(--ivory);
+  transition: var(--transition);
+}
+
+.footer-nav a:hover,
+.whatsapp-link:hover {
+  color: var(--gold);
+}
+
+.whatsapp-link {
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.copyright {
+  color: var(--taupe);
+  font-size: 0.85rem;
 }
