@@ -1,0 +1,41 @@
+@media (max-width: 768px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 48px 24px;
+  }
+
+  .hero-image {
+    height: 420px;
+  }
+}
+
+@media (max-width: 768px) {
+  .categories-section,
+  .featured-products-section {
+    padding: 56px 20px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .product-card h3 {
+    font-size: 1.1rem;
+  }
+    .about-preview-section {
+    padding: 64px 20px;
+  }
+
+  .delivery-strip {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+}
