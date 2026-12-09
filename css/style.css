@@ -308,6 +308,331 @@ ul {
   font-size: 0.8rem;
 }
 
+/* ===== PRODUCT DETAILS ===== */
+.product-detail-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 40px 80px;
+}
+
+.back-to-collection-link {
+  display: inline-block;
+  margin-bottom: 32px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  transition: var(--transition);
+}
+
+.back-to-collection-link:hover,
+.view-cart-link:hover {
+  color: var(--gold);
+}
+
+.product-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.product-detail-image {
+  margin: 0;
+}
+
+.product-detail-image img {
+  width: 100%;
+  max-height: 760px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.product-detail-content h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.product-detail-content .product-price {
+  margin-bottom: 24px;
+  font-size: 1.2rem;
+}
+
+.product-description {
+  max-width: 520px;
+  margin-bottom: 32px;
+  opacity: 0.8;
+}
+
+.product-purchase-options {
+  display: grid;
+  max-width: 400px;
+  gap: 12px;
+}
+
+.product-purchase-options label {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.product-purchase-options select,
+.product-purchase-options input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--taupe);
+  background-color: var(--ivory);
+  color: var(--onyx);
+  font: inherit;
+}
+
+.product-purchase-options .product-button {
+  justify-self: start;
+  margin-top: 12px;
+}
+
+.view-cart-link {
+  justify-self: start;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  transition: var(--transition);
+}
+
+/* ===== CART PAGE ===== */
+.page-title {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 40px 28px;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+  align-items: start;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 48px;
+}
+
+.empty-cart-message,
+.cart-items {
+  grid-column: 1;
+}
+
+.empty-cart-message {
+  padding: 40px 24px;
+  border: 1px solid var(--taupe);
+  background-color: rgba(183, 169, 154, 0.1);
+  text-align: center;
+}
+
+.empty-cart-message h2 {
+  margin-bottom: 20px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.cart-items:empty {
+  display: none;
+}
+
+.cart-items:not(:empty) {
+  display: grid;
+  gap: 16px;
+}
+
+#order-summary {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 28px;
+  border: 1px solid var(--taupe);
+  border-top: 3px solid var(--gold);
+  background-color: var(--ivory);
+}
+
+#order-summary h2 {
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+}
+
+#order-summary p {
+  margin-bottom: 16px;
+}
+
+#order-summary p:first-of-type,
+#order-summary p:last-of-type {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#order-summary p:nth-of-type(2) {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--taupe);
+  color: #665f58;
+  font-size: 0.85rem;
+}
+
+#order-summary p:last-of-type {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--taupe);
+  font-weight: 700;
+}
+
+.customer-details-section {
+  max-width: 1120px;
+  margin: 0 auto 80px;
+  padding: 36px 40px;
+  background-color: rgba(183, 169, 154, 0.12);
+}
+
+.customer-details-section h2 {
+  margin-bottom: 24px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.customer-details-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "name-label phone-label"
+    "name-input phone-input"
+    "address-label address-label"
+    "address-input address-input"
+    "whatsapp clear";
+  gap: 10px 20px;
+  max-width: 760px;
+}
+
+.customer-details-form label[for="customer-name"] {
+  grid-area: name-label;
+}
+
+.customer-details-form label[for="customer-phone"] {
+  grid-area: phone-label;
+}
+
+.customer-details-form label[for="customer-address"] {
+  grid-area: address-label;
+}
+
+#customer-name {
+  grid-area: name-input;
+}
+
+#customer-phone {
+  grid-area: phone-input;
+}
+
+#customer-address {
+  grid-area: address-input;
+}
+
+.customer-details-form label {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.customer-details-form input {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 10px;
+  padding: 12px;
+  border: 1px solid var(--taupe);
+  background-color: var(--ivory);
+  color: var(--onyx);
+  font: inherit;
+}
+
+.customer-details-form input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.customer-details-form button {
+  padding: 14px 20px;
+  border: 1px solid var(--onyx);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+#whatsapp-order-btn {
+  grid-area: whatsapp;
+  background-color: var(--onyx);
+  color: var(--ivory);
+}
+
+#whatsapp-order-btn:hover {
+  border-color: var(--gold);
+  background-color: var(--gold);
+  color: var(--onyx);
+}
+
+#clear-cart-btn {
+  grid-area: clear;
+  background-color: transparent;
+  color: var(--onyx);
+}
+
+#clear-cart-btn:hover {
+  background-color: var(--onyx);
+  color: var(--ivory);
+}
+
+@media (max-width: 768px) {
+  .product-detail-section {
+    padding: 32px 20px 56px;
+  }
+
+  .product-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .page-title {
+    padding: 40px 20px 24px;
+  }
+
+  .cart-layout {
+    grid-template-columns: 1fr;
+    padding: 0 20px 36px;
+  }
+
+  .empty-cart-message,
+  .cart-items,
+  #order-summary {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .customer-details-section {
+    margin-bottom: 56px;
+    padding: 28px 20px;
+  }
+
+  .customer-details-form {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "name-label"
+      "name-input"
+      "phone-label"
+      "phone-input"
+      "address-label"
+      "address-input"
+      "whatsapp"
+      "clear";
+  }
+}
+
 /* ===== DELIVERY STRIP ===== */
 .delivery-strip {
   background-color: var(--onyx);
