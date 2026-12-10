@@ -82,3 +82,54 @@
     letter-spacing: 2px;
   }
 }
+
+@media (max-width: 768px) {
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 20px 36px;
+  }
+
+  .empty-cart-message,
+  .cart-items,
+  #order-summary {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cart-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 20px 0;
+  }
+
+  .cart-item-image {
+    width: 100px;
+    height: 130px;
+  }
+
+  .cart-item-info {
+    grid-template-columns: minmax(0, 1fr) 70px;
+  }
+
+  .cart-item-info h2 {
+    font-size: 1.25rem;
+  }
+
+  .cart-item-total {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .cart-item-remove {
+    grid-column: 1 / -1;
+  }
+
+  #order-summary {
+    position: static;
+  }
+
+  .customer-details-section {
+    margin: 0 20px 56px;
+    padding: 28px 20px;
+  }
+}

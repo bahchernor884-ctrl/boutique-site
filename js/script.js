@@ -69,3 +69,35 @@ if (menuToggle && siteNav) {
     }
   });
 }
+
+const contactSendButton = document.getElementById("contact-send-btn");
+
+if (contactSendButton) {
+  contactSendButton.addEventListener("click", () => {
+    let contactError = document.getElementById("contact-error");
+    if (!contactError) {
+      contactError = document.createElement("p");
+      contactError.id = "contact-error";
+      contactError.className = "order-error";
+      contactError.setAttribute("role", "alert");
+      contactSendButton.insertAdjacentElement("beforebegin", contactError);
+    }
+
+    const name = document.getElementById("contact-name").value.trim();
+    const phone = document.getElementById("contact-phone").value.trim();
+    const message = document.getElementById("contact-message").value.trim();
+
+    if (!name || !phone || !message) {
+      contactError.textContent = "Please fill in your name, phone number, and message.";
+      contactError.hidden = false;
+      return;
+    }
+
+    const text = `Hello VELORA Boutique, my name is ${name}.\n\nPhone: ${phone}\n\nMessage: ${message}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    contactError.textContent = "";
+    contactError.hidden = true;
+    window.open(url, "_blank", "noopener");
+  });
+}
