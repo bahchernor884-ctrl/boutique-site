@@ -45,38 +45,13 @@
 
     <!-- Men's products section -->
     <section class="men-products-section" aria-label="Men's products">
-      <div class="product-grid">
-        <article class="product-card">
-          <img src="images/men/men-shirt-01.jpg" alt="Essential classic men's shirt">
-          <h3>Essential Classic Shirt</h3>
-          <p class="product-price">Le 850</p>
-          <a class="button product-button" href="products.html?id=8">View Details</a>
-        </article>
-        <article class="product-card">
-          <img src="images/men/men-shirt-02.jpg" alt="Weekend patterned men's shirt">
-          <h3>Weekend Pattern Shirt</h3>
-          <p class="product-price">Le 950</p>
-          <a class="button product-button" href="products.html?id=9">View Details</a>
-        </article>
-        <article class="product-card">
-          <img src="images/men/men-shirt-03.jpg" alt="Smart fit men's shirt">
-          <h3>Smart Fit Shirt</h3>
-          <p class="product-price">Le 1,050</p>
-          <a class="button product-button" href="products.html?id=10">View Details</a>
-        </article>
-        <article class="product-card">
-          <img src="images/men/men-shirt-04.jpg" alt="Relaxed everyday men's shirt">
-          <h3>Relaxed Everyday Shirt</h3>
-          <p class="product-price">Le 900</p>
-          <a class="button product-button" href="products.html?id=11">View Details</a>
-        </article>
-        <article class="product-card">
-          <img src="images/men/men-shirt-05.jpg" alt="Premium men's shirt">
-          <h3>Premium Signature Shirt</h3>
-          <p class="product-price">Le 1,150</p>
-          <a class="button product-button" href="products.html?id=12">View Details</a>
-        </article>
+      <div class="filter-bar">
+        <button class="filter-btn is-active" data-type="all" type="button">All</button>
+        <button class="filter-btn" data-type="clothing" type="button">Clothing</button>
+        <button class="filter-btn" data-type="shoes" type="button">Shoes</button>
+        <button class="filter-btn" data-type="bags" type="button">Bags</button>
       </div>
+      <div id="collection-grid" class="product-grid" data-category="men"></div>
     </section>
   </main>
 
