@@ -102,6 +102,7 @@ const products = [
     id: 10,
     name: "Relaxed Everyday Shirt",
     price: 120,
+    oldPrice: 150,
     category: "men",
     image: "images/men/men-shirt-03.jpg",
     description: "A relaxed everyday shirt combines easy comfort with a neat finish.",
@@ -113,6 +114,7 @@ const products = [
     id: 11,
     name: "Smart Fit Shirt",
     price: 190,
+    oldPrice: 220,
     category: "men",
     image: "images/men/men-shirt-04.jpg",
     description: "A smart-fitting shirt keeps your look sharp from work to dinner.",
@@ -179,6 +181,7 @@ const products = [
     id: 15,
     name: "Modern Travel Holdall",
     price: 500,
+    oldPrice: 2500,
     category: "men",
     image: "images/men/men-bag-03.jpg",
     description: "A spacious travel holdall combines polished design with generous everyday storage.",
@@ -267,6 +270,7 @@ const products = [
     id: 23,
     name: "Modern Court Sneakers",
     price: 400,
+    oldPrice: 500,
     category: "men",
     image: "images/men/men-sneakers-01.jpg",
     description: "Modern court sneakers bring clean lines and lightweight comfort to daily wear.",
@@ -289,6 +293,7 @@ const products = [
     id: 25,
     name: "Elevated Everyday Sneakers",
     price: 500,
+    oldPrice: 600,
     category: "men",
     image: "images/men/men-sneakers-03.jpg",
     description: "Elevated everyday sneakers add a polished finish to relaxed outfits.",
@@ -487,6 +492,21 @@ const products = [
 
 function formatPrice(n) {
   return `Le ${n.toLocaleString("en-US")}`;
+}
+
+function priceHTML(product) {
+  if (product.oldPrice && product.oldPrice > product.price) {
+    return `<span class="old-price">${formatPrice(product.oldPrice)}</span> <span class="sale-price">${formatPrice(product.price)}</span>`;
+  }
+  return formatPrice(product.price);
+}
+
+function saleBadgeHTML(product) {
+  if (product.oldPrice && product.oldPrice > product.price) {
+    const percent = Math.round((1 - product.price / product.oldPrice) * 100);
+    return `<span class="sale-badge">-${percent}%</span>`;
+  }
+  return "";
 }
 
 

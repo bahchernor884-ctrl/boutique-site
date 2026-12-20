@@ -28,6 +28,43 @@ function initReveal() {
   });
 }
 
+const featuredGrid = document.getElementById("featured-grid");
+
+if (featuredGrid) {
+  const productList = typeof products !== "undefined" && Array.isArray(products)
+    ? products
+    : [];
+  const featuredIds = [1, 2, 3, 8, 9, 11];
+
+  featuredGrid.replaceChildren(
+    ...featuredIds.map((id) => productList.find((product) => product.id === id))
+      .filter((product) => product)
+      .map((product) => {
+        const card = document.createElement("article");
+        const image = document.createElement("img");
+        const name = document.createElement("h3");
+        const price = document.createElement("p");
+        const link = document.createElement("a");
+
+        card.className = "product-card";
+        image.src = product.image;
+        image.alt = product.name;
+        name.textContent = product.name;
+        price.className = "product-price";
+        price.innerHTML = priceHTML(product);
+        link.className = "button product-button";
+        link.href = `products.html?id=${product.id}`;
+        link.textContent = "View Details";
+
+        card.append(image, name, price, link);
+        image.insertAdjacentHTML("beforebegin", saleBadgeHTML(product));
+        return card;
+      })
+  );
+
+  initReveal();
+}
+
 const collectionGrid = document.getElementById("collection-grid");
 
 if (collectionGrid) {
@@ -57,12 +94,13 @@ if (collectionGrid) {
         image.alt = product.name;
         name.textContent = product.name;
         price.className = "product-price";
-        price.textContent = formatPrice(product.price);
+        price.innerHTML = priceHTML(product);
         link.className = "button product-button";
         link.href = `products.html?id=${product.id}`;
         link.textContent = "View Details";
 
         card.append(image, name, price, link);
+        image.insertAdjacentHTML("beforebegin", saleBadgeHTML(product));
         return card;
       })
     );
@@ -109,12 +147,13 @@ if (newArrivalsGrid) {
           image.alt = product.name;
           name.textContent = product.name;
           price.className = "product-price";
-          price.textContent = formatPrice(product.price);
+          price.innerHTML = priceHTML(product);
           link.className = "button product-button";
           link.href = `products.html?id=${product.id}`;
           link.textContent = "View Details";
 
           card.append(badge, image, name, price, link);
+          image.insertAdjacentHTML("beforebegin", saleBadgeHTML(product));
           return card;
         })
     );
@@ -153,7 +192,8 @@ if (productNameElement) {
     productImage.src = product.image;
     productImage.alt = product.name;
     productNameElement.textContent = product.name;
-    productPrice.textContent = formatPrice(product.price);
+    productPrice.innerHTML = priceHTML(product);
+    productImage.insertAdjacentHTML("beforebegin", saleBadgeHTML(product));
     productDescription.textContent = product.description;
     sizeSelect.replaceChildren(
       ...product.sizes.map((size) => {

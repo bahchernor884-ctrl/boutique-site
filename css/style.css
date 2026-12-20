@@ -1358,3 +1358,27 @@ body:has(.contact-form-section) main {
   opacity: 0.8;
   margin: 8px 0 24px;
 }
+
+/* ===== SALE PRICES ===== */
+.old-price {
+  text-decoration: line-through;
+  opacity: 0.55;
+  margin-right: 6px;
+}
+
+.sale-price {
+  color: #9b2c2c;
+  font-weight: 500;
+}
+
+.sale-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  background-color: var(--onyx);
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}

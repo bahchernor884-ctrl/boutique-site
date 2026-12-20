@@ -290,7 +290,7 @@ function renderCart() {
     info.className = "cart-item-info";
     name.textContent = product.name;
     size.textContent = `Size: ${item.size}`;
-    price.textContent = `Price: ${formatPrice(product.price)}`;
+    price.innerHTML = `Price: ${priceHTML(product)}`;
     quantityLabel.textContent = "Quantity";
     quantityLabel.htmlFor = `cart-quantity-${product.id}-${item.size}`;
     quantityInput.id = quantityLabel.htmlFor;
