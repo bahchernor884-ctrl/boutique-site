@@ -1,5 +1,93 @@
-const WHATSAPP_NUMBER = "232XXXXXXXX";
+const WHATSAPP_NUMBER = "72497013";
 const CART_STORAGE_KEY = "velora-cart";
+const DELIVERY_TOWN_STORAGE_KEY = "velora-delivery-town";
+const PAYMENT_METHOD_STORAGE_KEY = "velora-payment-method";
+
+// ===== DELIVERY FEES (in Leones). Replace with the shop's real prices. =====
+const DELIVERY_FEES = {
+  "Freetown": 50,
+  "Bo": 60,
+  "Kenema": 70,
+  "Makeni": 60,
+  "kono" : 70,
+  "Other towns": 80
+};
+
+function getDeliveryFee(town) {
+  return DELIVERY_FEES[town] ?? 0;
+}
+
+// Fill the dropdown from the object above
+const townSelect = document.getElementById("delivery-town");
+
+if (townSelect) {
+  Object.entries(DELIVERY_FEES).forEach(([town, fee]) => {
+    const option = document.createElement("option");
+    option.value = town;
+    option.textContent = `${town} (${formatPrice(fee)})`;
+    townSelect.append(option);
+  });
+
+  try {
+    const savedTown = window.localStorage.getItem(DELIVERY_TOWN_STORAGE_KEY);
+    if (savedTown && [...townSelect.options].some((option) => option.value === savedTown)) {
+      townSelect.value = savedTown;
+    }
+  } catch (error) {
+    console.error("Unable to read the delivery town from localStorage.", error);
+  }
+}
+
+const PAYMENT_METHODS = ["Pay on delivery", "Orange Money", "Afrimoney"];
+
+const paymentSelect = document.getElementById("payment-method");
+
+if (paymentSelect) {
+  PAYMENT_METHODS.forEach((method) => {
+    const option = document.createElement("option");
+    option.value = method;
+    option.textContent = method;
+    paymentSelect.append(option);
+  });
+
+  try {
+    const savedPaymentMethod = window.localStorage.getItem(PAYMENT_METHOD_STORAGE_KEY);
+    if (
+      savedPaymentMethod &&
+      [...paymentSelect.options].some((option) => option.value === savedPaymentMethod)
+    ) {
+      paymentSelect.value = savedPaymentMethod;
+    }
+  } catch (error) {
+    console.error("Unable to read the payment method from localStorage.", error);
+  }
+
+  paymentSelect.addEventListener("change", () => {
+    try {
+      window.localStorage.setItem(PAYMENT_METHOD_STORAGE_KEY, paymentSelect.value);
+    } catch (error) {
+      console.error("Unable to save the payment method to localStorage.", error);
+    }
+  });
+}
+
+const CART_KEY = "velora-cart";
+
+function getCart() {
+  try {
+    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  } catch (error) {
+    // storage is full or blocked: ignore it, the site still works
+  }
+}
 
 function getProducts() {
   return typeof products !== "undefined" && Array.isArray(products) ? products : [];
@@ -148,6 +236,20 @@ function updateCartCount() {
   countElement.setAttribute("aria-label", `${count} items in cart`);
 }
 
+function updateDeliverySummary() {
+  const deliveryElement = document.getElementById("cart-delivery");
+  const totalElement = document.getElementById("cart-total");
+  const selectedTown = townSelect ? townSelect.value : "";
+  const fee = getDeliveryFee(selectedTown);
+
+  if (deliveryElement) {
+    deliveryElement.textContent = selectedTown ? formatPrice(fee) : "Choose your area";
+  }
+  if (totalElement) {
+    totalElement.textContent = formatPrice(getCartTotal() + fee);
+  }
+}
+
 function renderCart() {
   const cartItemsElement = document.getElementById("cart-items");
   if (!cartItemsElement) {
@@ -233,9 +335,7 @@ function renderCart() {
   if (subtotalElement) {
     subtotalElement.textContent = subtotal;
   }
-  if (totalElement) {
-    totalElement.textContent = subtotal;
-  }
+  updateDeliverySummary();
 }
 
 const addToCartButton = document.getElementById("add-to-cart-btn");
@@ -267,6 +367,17 @@ if (clearCartButton) {
   });
 }
 
+if (townSelect) {
+  townSelect.addEventListener("change", () => {
+    try {
+      window.localStorage.setItem(DELIVERY_TOWN_STORAGE_KEY, townSelect.value);
+    } catch (error) {
+      console.error("Unable to save the delivery town to localStorage.", error);
+    }
+    updateDeliverySummary();
+  });
+}
+
 const whatsappOrderButton = document.getElementById("whatsapp-order-btn");
 if (whatsappOrderButton) {
   whatsappOrderButton.addEventListener("click", () => {
@@ -283,6 +394,20 @@ if (whatsappOrderButton) {
     const phone = document.getElementById("customer-phone").value.trim();
     const address = document.getElementById("customer-address").value.trim();
     const cart = getCart();
+    const deliveryTown = townSelect ? townSelect.value : "";
+    const paymentMethod = paymentSelect ? paymentSelect.value : "";
+
+    if (!deliveryTown) {
+      orderError.textContent = "Please choose your delivery area";
+      orderError.hidden = false;
+      return;
+    }
+
+    if (!paymentMethod) {
+      orderError.textContent = "Please choose a payment method";
+      orderError.hidden = false;
+      return;
+    }
 
     if (!name || !phone || !address || cart.length === 0) {
       orderError.textContent =
@@ -300,12 +425,17 @@ if (whatsappOrderButton) {
         product.price * item.quantity
       )}`;
     });
+    const deliveryFee = getDeliveryFee(deliveryTown);
+    const orderTotal = getCartTotal() + deliveryFee;
     const message = [
       "Hello VELORA Boutique, I would like to place an order:",
       "",
       ...itemLines,
       "",
-      `Total: ${formatPrice(getCartTotal())} (delivery fee to be confirmed)`,
+      `Delivery area: ${deliveryTown}`,
+      `Delivery fee (estimate): ${formatPrice(deliveryFee)}`,
+      `Total: ${formatPrice(orderTotal)}`,
+      `Payment method: ${paymentMethod}`,
       "",
       `Name: ${name}`,
       `Phone: ${phone}`,
@@ -320,11 +450,31 @@ if (whatsappOrderButton) {
 }
 
 document.querySelectorAll(".site-footer .whatsapp-link").forEach((link) => {
-  link.href = `https://wa.me/${23271452260}?text=${encodeURIComponent(
+  link.href = `https://wa.me/${72497013}?text=${encodeURIComponent(
     "Hello VELORA Boutique"
   )}`;
 });
 
+
 updateCartCount();
 renderCart();
-window.addEventListener("storage", updateCartCount);
+window.addEventListener("storage", (event) => {
+  updateCartCount();
+  renderCart();
+  if (event.key === DELIVERY_TOWN_STORAGE_KEY && townSelect) {
+    const savedTown = event.newValue;
+    townSelect.value =
+      savedTown && [...townSelect.options].some((option) => option.value === savedTown)
+        ? savedTown
+        : "";
+    updateDeliverySummary();
+  }
+  if (event.key === PAYMENT_METHOD_STORAGE_KEY && paymentSelect) {
+    const savedPaymentMethod = event.newValue;
+    paymentSelect.value =
+      savedPaymentMethod &&
+      [...paymentSelect.options].some((option) => option.value === savedPaymentMethod)
+        ? savedPaymentMethod
+        : "";
+  }
+});

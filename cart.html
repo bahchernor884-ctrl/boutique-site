@@ -53,7 +53,8 @@
       <aside id="order-summary" class="order-summary" aria-labelledby="order-summary-heading">
         <h2 id="order-summary-heading">Order Summary</h2>
         <p>Subtotal: <span id="cart-subtotal">Le 0</span></p>
-        <p>Delivery fee is confirmed on WhatsApp</p>
+        <p>Delivery: <span id="cart-delivery">Choose your area</span></p>
+        <p>Delivery fee is an estimate and is confirmed on WhatsApp</p>
         <p>Total: <span id="cart-total">Le 0</span></p>
       </aside>
     </div>
@@ -62,17 +63,29 @@
     <section class="customer-details-section" aria-labelledby="customer-details-heading">
       <h2 id="customer-details-heading">Customer Details</h2>
       <form class="customer-details-form">
-        <label for="customer-name">Full name</label>
-        <input id="customer-name" name="customer-name" type="text" autocomplete="name">
+  <label for="customer-name">Full name</label>
+  <input id="customer-name" name="customer-name" type="text" autocomplete="name">
 
-        <label for="customer-phone">Phone number</label>
-        <input id="customer-phone" name="customer-phone" type="tel" autocomplete="tel">
+  <label for="customer-phone">Phone number</label>
+  <input id="customer-phone" name="customer-phone" type="tel" autocomplete="tel">
 
-        <label for="customer-address">Delivery address or town</label>
-        <input id="customer-address" name="customer-address" type="text" autocomplete="street-address">
+  <label for="customer-address">Delivery address or town</label>
+  <input id="customer-address" name="customer-address" type="text" autocomplete="street-address">
 
-        <button id="whatsapp-order-btn" type="button">Order on WhatsApp</button>
-        <button id="clear-cart-btn" type="button">Clear Cart</button>
+  <label for="delivery-town">Delivery area</label>
+  <select id="delivery-town" name="delivery-town">
+    <option value="">Choose your area</option>
+  </select>
+
+  <label for="payment-method">Payment method</label>
+  <select id="payment-method" name="payment-method">
+    <option value="">Choose payment method</option>
+  </select>
+  <p class="payment-note">No payment is taken on this website. The shop confirms the total and payment details on WhatsApp.</p>
+
+  <button id="whatsapp-order-btn" class="button" type="button">Order on WhatsApp</button>
+  <button id="clear-cart-btn" class="button button-secondary" type="button">Clear Cart</button>
+</form>
       </form>
     </section>
   </main>

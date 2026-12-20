@@ -79,7 +79,7 @@ const products = [
   {
     id: 8,
     name: "Essential Classic Shirt",
-    price: 100,
+    price: 350,
     category: "men",
     image: "images/men/men-shirt-01.jpg",
     description: "A clean-cut essential shirt pairs easily with both casual and formal looks.",
@@ -90,7 +90,7 @@ const products = [
   {
     id: 9,
     name: "Weekend Pattern Shirt",
-    price: 140,
+    price: 250,
     category: "men",
     image: "images/men/men-shirt-02.jpg",
     description: "A distinctive patterned shirt brings personality to your weekend style.",
@@ -120,6 +120,28 @@ const products = [
     type: "clothing",
     isNew: false
   },
+  {
+    id: 43,
+    name: "Smart Casual Edge",
+    price: 350,
+    category: "men",
+    image: "images/men/men-shirt-06.jpg",
+    description: "Upgrade your every day rotation with this effortless men's casual outfit.",
+    sizes: ["S", "M", "L", "XL"],
+    type: "clothing",
+    isNew: false
+},
+{
+  id: 44,
+    name: "Relaxed Weekend Look",
+    price: 300,
+    category: "men",
+    image: "images/men/men-shirt-07.jpg",
+    description: "Effortless, comfortable and always on point.",
+    sizes: ["S", "M", "L", "XL"],
+    type: "clothing",
+    isNew: false
+},
   {
     id: 12,
     name: "Premium Signature Shirt",
@@ -244,7 +266,7 @@ const products = [
   {
     id: 23,
     name: "Modern Court Sneakers",
-    price: 100,
+    price: 400,
     category: "men",
     image: "images/men/men-sneakers-01.jpg",
     description: "Modern court sneakers bring clean lines and lightweight comfort to daily wear.",
@@ -255,7 +277,7 @@ const products = [
   {
     id: 24,
     name: "Urban Leather Sneakers",
-    price: 330,
+    price: 450,
     category: "men",
     image: "images/men/men-sneakers-02.jpg",
     description: "Urban leather sneakers balance contemporary style with dependable comfort.",
@@ -266,7 +288,7 @@ const products = [
   {
     id: 25,
     name: "Elevated Everyday Sneakers",
-    price: 240,
+    price: 500,
     category: "men",
     image: "images/men/men-sneakers-03.jpg",
     description: "Elevated everyday sneakers add a polished finish to relaxed outfits.",
@@ -277,7 +299,7 @@ const products = [
   {
     id: 26,
     name: "Tailored Straight Trousers",
-    price: 250,
+    price: 300,
     category: "men",
     image: "images/men/men-trousers-01.jpg",
     description: "Tailored straight trousers offer a refined fit for work and evening looks.",
@@ -466,3 +488,6 @@ const products = [
 function formatPrice(n) {
   return `Le ${n.toLocaleString("en-US")}`;
 }
+
+
+

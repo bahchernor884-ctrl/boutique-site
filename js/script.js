@@ -239,3 +239,51 @@ if (siteHeader) {
 }
 
 initReveal();
+
+// ===== ANNOUNCEMENT BAR + FLOATING WHATSAPP BUTTON =====
+function addSiteExtras() {
+  const bar = document.createElement("div");
+  bar.className = "announcement-bar";
+  bar.innerHTML = '<span class="announcement-kicker">VELORA</span><span class="announcement-divider" aria-hidden="true"></span><span class="announcement-message">Nationwide delivery across Sierra Leone · Order easily on WhatsApp</span>';
+  document.body.prepend(bar);
+
+  const chat = document.createElement("a");
+  chat.className = "whatsapp-float";
+  chat.href = `https://wa.me/${72497013}?text=${encodeURIComponent("Hello VELORA Boutique")}`;
+  chat.target = "_blank";
+  chat.rel = "noopener";
+  chat.innerHTML = '<svg class="whatsapp-float-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3A12.91 12.91 0 0 0 5.1 22.43L3.23 29l6.72-1.76A12.94 12.94 0 1 0 16.04 3Zm0 23.64a10.7 10.7 0 0 1-5.45-1.49l-.39-.23-3.98 1.04 1.06-3.88-.25-.4a10.67 10.67 0 1 1 9.01 4.96Zm5.86-7.99c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.74.16-.22.32-.84 1.05-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.58-1.59-.95-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.71s1.17 3.14 1.33 3.36c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.9-.78 2.17-1.53.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg><span class="whatsapp-float-label">Chat with us</span>';
+  chat.setAttribute("aria-label", "Chat with VELORA on WhatsApp");
+  document.body.append(chat);
+}
+
+addSiteExtras();
+
+// ===== ORDER THIS ITEM ON WHATSAPP =====
+const orderNowBtn = document.getElementById("order-now-btn");
+
+if (orderNowBtn) {
+  orderNowBtn.addEventListener("click", () => {
+    const id = new URLSearchParams(window.location.search).get("id");
+    const product = products.find((item) => String(item.id) === id);
+    if (!product) return;
+
+    const size = document.getElementById("size-select").value;
+    const quantity = Math.max(1, Number(document.getElementById("quantity-input").value) || 1);
+    const total = product.price * quantity;
+
+    const message = [
+      "Hello VELORA Boutique, I would like to order:",
+      "",
+      `${product.name} - Size ${size} x ${quantity} - ${formatPrice(total)}`,
+      "",
+      "Delivery fee to be confirmed."
+    ].join("\n");
+
+    window.open(
+      `https://wa.me/${72497013}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener"
+    );
+  });
+}
