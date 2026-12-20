@@ -352,3 +352,34 @@ if (askDiscountLink) {
     );
   });
 }
+
+const pageLoader = document.getElementById("page-loader");
+
+if (pageLoader) {
+  const loaderStartedAt = Date.now();
+
+  function hideLoader() {
+    if (pageLoader.classList.contains("is-hidden")) {
+      return;
+    }
+    pageLoader.classList.add("is-hidden");
+    try {
+      sessionStorage.setItem("velora-seen", "1");
+    } catch (e) {}
+  }
+
+  const MIN_SHOW_MS = 1500; // 1.5 seconds so the message can be read
+
+  const hideAfterMinimumTime = () => {
+    const elapsed = Date.now() - loaderStartedAt;
+    window.setTimeout(hideLoader, Math.max(0, MIN_SHOW_MS - elapsed));
+  };
+
+  if (document.readyState === "complete") {
+    hideAfterMinimumTime();
+  } else {
+    window.addEventListener("load", hideAfterMinimumTime, { once: true });
+  }
+
+  pageLoader.addEventListener("click", hideLoader); // tap anywhere to skip
+}
