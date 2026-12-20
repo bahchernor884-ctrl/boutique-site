@@ -219,7 +219,7 @@ if (contactSendButton) {
     }
 
     const text = `Hello VELORA Boutique, my name is ${name}.\n\nPhone: ${phone}\n\nMessage: ${message}`;
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const url = `https://wa.me/${72497013}?text=${encodeURIComponent(text)}`;
 
     contactError.textContent = "";
     contactError.hidden = true;
@@ -284,6 +284,31 @@ if (orderNowBtn) {
       `https://wa.me/${72497013}?text=${encodeURIComponent(message)}`,
       "_blank",
       "noopener"
+    );
+  });
+}
+
+// ===== ASK ABOUT A DISCOUNT =====
+function openChatWithMessage(message) {
+  window.open(
+    `https://wa.me/${72497013}?text=${encodeURIComponent(message)}`,
+    "_blank",
+    "noopener"
+  );
+}
+
+const askDiscountLink = document.getElementById("ask-discount-link");
+
+if (askDiscountLink) {
+  askDiscountLink.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    const id = new URLSearchParams(window.location.search).get("id");
+    const product = products.find((item) => String(item.id) === id);
+    if (!product) return;
+
+    openWhatsAppChat(
+      `Hello VELORA Boutique, I am interested in ${product.name} (${formatPrice(product.price)}). Is a discount available?`
     );
   });
 }
