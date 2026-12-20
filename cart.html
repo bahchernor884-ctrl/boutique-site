@@ -6,6 +6,7 @@
   <title>VELORA Boutique | Wear Your Confidence</title>
   <meta name="description" content="VELORA Boutique: luxury fashion and lifestyle in Sierra Leone with nationwide delivery.">
   <link rel="icon" type="image/png" href="images/velorafavicon/velorafavicon.png">
+  <script>try { if (sessionStorage.getItem("velora-seen")) document.documentElement.classList.add("no-loader"); } catch (e) {}</script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +18,13 @@
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <p class="loader-welcome">Welcome to</p>
+    <div class="loader-brand">VELORA</div>
+    <p class="loader-tagline">Wear Your Confidence.</p>
+    <p class="loader-description">Luxury minimalist fashion for every day, delivered across Sierra Leone. Order easily on WhatsApp.</p>
+    <div class="loader-ring"></div>
+  </div>
 
   <!-- Header section -->
   <header class="site-header">
