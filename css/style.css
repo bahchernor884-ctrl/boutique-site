@@ -1462,7 +1462,7 @@ body:has(.contact-form-section) main {
   animation: loaderFade 0.5s ease both;
 }
 
-.loader-brand { animation-delay: 0.1s; }
+.loader-brand { animation-delay: 0.5s; }
 .loader-tagline { animation-delay: 0.2s; }
 .loader-description { animation-delay: 0.3s; }
 @keyframes loaderFade {

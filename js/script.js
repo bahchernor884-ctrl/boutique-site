@@ -368,7 +368,7 @@ if (pageLoader) {
     } catch (e) {}
   }
 
-  const MIN_SHOW_MS = 1500; // 1.5 seconds so the message can be read
+  const MIN_SHOW_MS = 2500; // 2.5 seconds so the message can be read
 
   const hideAfterMinimumTime = () => {
     const elapsed = Date.now() - loaderStartedAt;
