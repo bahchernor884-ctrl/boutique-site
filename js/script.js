@@ -1,3 +1,55 @@
+// ===== WISHLIST (saved items) =====
+const WISHLIST_KEY = "velora-wishlist";
+
+function getWishlist() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(WISHLIST_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveWishlist(list) {
+  try {
+    localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
+  } catch (error) {
+    // storage blocked or full: ignore it, the site still works
+  }
+}
+
+function isSaved(productId) {
+  return getWishlist().includes(Number(productId));
+}
+
+function toggleWishlist(productId) {
+  const id = Number(productId);
+  const list = getWishlist();
+  const next = list.includes(id)
+    ? list.filter((item) => item !== id)
+    : [...list, id];
+
+  saveWishlist(next);
+  return next.includes(id);
+}
+
+function heartHTML(product) {
+  const saved = isSaved(product.id);
+  return `<button class="wishlist-btn${saved ? " is-saved" : ""}" type="button" data-id="${product.id}" aria-pressed="${saved}" aria-label="Save ${product.name} to wishlist">${saved ? "♥" : "♡"}</button>`;
+}
+
+// One click listener for every heart on the page, even hearts created later
+document.addEventListener("click", (event) => {
+  const heart = event.target.closest(".wishlist-btn");
+  if (!heart) return;
+
+  event.preventDefault();
+  const nowSaved = toggleWishlist(heart.dataset.id);
+  heart.classList.toggle("is-saved", nowSaved);
+  heart.setAttribute("aria-pressed", String(nowSaved));
+  heart.textContent = nowSaved ? "♥" : "♡";
+});
+
 const productNameElement = document.getElementById("product-name");
 
 const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -47,6 +99,7 @@ if (featuredGrid) {
         const link = document.createElement("a");
 
         card.className = "product-card";
+        card.insertAdjacentHTML("afterbegin", heartHTML(product));
         image.src = product.image;
         image.alt = product.name;
         name.textContent = product.name;
@@ -120,6 +173,7 @@ if (collectionGrid) {
         const link = document.createElement("a");
 
         card.className = "product-card";
+        card.insertAdjacentHTML("afterbegin", heartHTML(product));
         image.src = product.image;
         image.alt = product.name;
         name.textContent = product.name;
@@ -191,6 +245,7 @@ if (newArrivalsGrid) {
           const link = document.createElement("a");
 
           card.className = "product-card";
+          card.insertAdjacentHTML("afterbegin", heartHTML(product));
           badge.className = "new-badge";
           badge.textContent = "New";
           image.src = product.image;
