@@ -452,7 +452,7 @@ if (askDiscountLink) {
     const product = products.find((item) => String(item.id) === id);
     if (!product) return;
 
-    openWhatsAppChat(
+    openChatWithMessage(
       `Hello VELORA Boutique, I am interested in ${product.name} (${formatPrice(product.price)}). Is a discount available?`
     );
   });
