@@ -45,22 +45,32 @@
   </header>
 
   <main>
-    <!-- Page banner section -->
-    <section class="page-banner" aria-labelledby="men-collection-heading">
-      <h1 id="men-collection-heading">Men's Collection</h1>
-      <p>Discover versatile styles made for every day and every occasion.</p>
-    </section>
-
     <!-- Men's products section -->
-    <section class="men-products-section" aria-label="Men's products">
-      <div class="filter-bar">
-        <button class="filter-btn is-active" data-type="all" type="button">All</button>
-        <button class="filter-btn" data-type="clothing" type="button">Clothing</button>
-        <button class="filter-btn" data-type="shoes" type="button">Shoes</button>
-        <button class="filter-btn" data-type="bags" type="button">HandBags</button>
-      </div>
-      <div id="collection-grid" class="product-grid" data-category="men"></div>
-    </section>
+<section class="men-products-section" aria-label="Men's products">
+  <div class="shop-tools">
+    <label for="search-input" class="visually-hidden">Search products</label>
+    <input id="search-input" type="search" placeholder="Search products...">
+
+    <label for="sort-select" class="visually-hidden">Sort products</label>
+    <select id="sort-select">sort-s
+      <option value="default">Sort: Featured</option>
+      <option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option>
+      <option value="name">Name: A to Z</option>
+    </select>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn is-active" data-type="all" type="button">All</button>
+    <button class="filter-btn" data-type="clothing" type="button">Clothing</button>
+    <button class="filter-btn" data-type="shoes" type="button">Shoes</button>
+    <button class="filter-btn" data-type="bags" type="button">Handbags</button>
+  </div>
+
+  <p id="results-count" aria-live="polite"></p>
+
+  <div id="collection-grid" class="product-grid" data-category="men"></div>
+</section>
   </main>
 
   <!-- Footer section -->

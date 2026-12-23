@@ -45,22 +45,32 @@
   </header>
 
   <main>
-    <!-- Page banner section -->
-    <section class="page-banner" aria-labelledby="women-collection-heading">
-      <h1 id="women-collection-heading">Women's Collection</h1>
-      <p>Find your new favorite styles, thoughtfully selected for every occasion.</p>
-    </section>
+    <!-- womens's products section -->
+<section class="women-products-section" aria-label="women's products">
+  <div class="shop-tools">
+    <label for="search-input" class="visually-hidden">Search products</label>
+    <input id="search-input" type="search" placeholder="Search products...">
 
-    <!-- Women's products section -->
-    <section class="women-products-section" aria-label="Women's products">
-      <div class="filter-bar">
-        <button class="filter-btn is-active" data-type="all" type="button">All</button>
-        <button class="filter-btn" data-type="clothing" type="button">Clothing</button>
-        <button class="filter-btn" data-type="shoes" type="button">Shoes</button>
-        <button class="filter-btn" data-type="bags" type="button">Bags</button>
-      </div>
-      <div id="collection-grid" class="product-grid" data-category="women"></div>
-    </section>
+    <label for="sort-select" class="visually-hidden">Sort products</label>
+    <select id="sort-select">
+      <option value="default">Sort: Featured</option>
+      <option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option>
+      <option value="name">Name: A to Z</option>
+    </select>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn is-active" data-type="all" type="button">All</button>
+    <button class="filter-btn" data-type="clothing" type="button">Clothing</button>
+    <button class="filter-btn" data-type="shoes" type="button">Shoes</button>
+    <button class="filter-btn" data-type="bags" type="button">Handbags</button>
+  </div>
+
+  <p id="results-count" aria-live="polite"></p>
+
+  <div id="collection-grid" class="product-grid" data-category="women"></div>
+</section>
   </main>
 
   <!-- Footer section -->

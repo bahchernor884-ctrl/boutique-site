@@ -1469,3 +1469,56 @@ body:has(.contact-form-section) main {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: none; }
 }
+
+
+/* ===== SEARCH AND SORT ===== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.shop-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 700px;
+  margin: 0 auto 24px;
+  padding: 0 20px;
+}
+
+.shop-tools input,
+.shop-tools select {
+  padding: 12px 14px;
+  border: 1px solid var(--taupe);
+  background-color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--onyx);
+}
+
+.shop-tools input  { flex: 1 1 240px; }
+.shop-tools select { flex: 0 1 220px; }
+
+.shop-tools input:focus,
+.shop-tools select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+#results-count {
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-bottom: 24px;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 0;
+}

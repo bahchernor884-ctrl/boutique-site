@@ -75,14 +75,44 @@ if (collectionGrid) {
   const filterButtons = collectionGrid
     .closest("section")
     .querySelectorAll(".filter-btn");
+  const searchInput = document.getElementById("search-input");
+  const sortSelect = document.getElementById("sort-select");
+  const resultsCount = document.getElementById("results-count");
+  let activeType = "all";
+  let searchText = "";
+  let sortMode = "default";
 
-  const renderCollection = (type) => {
-    const filteredProducts = productList.filter((product) => (
-      product.category === category && (type === "all" || product.type === type)
+  function getVisibleProducts(category) {
+    const normalizedSearch = searchText.trim().toLowerCase();
+    const visibleProducts = productList.filter((product) => (
+      product.category === category
+      && (activeType === "all" || product.type === activeType)
+      && `${product.name} ${product.type}`.toLowerCase().includes(normalizedSearch)
     ));
 
-    collectionGrid.replaceChildren(
-      ...filteredProducts.map((product) => {
+    if (sortMode === "low") {
+      return visibleProducts.sort((a, b) => a.price - b.price);
+    }
+    if (sortMode === "high") {
+      return visibleProducts.sort((a, b) => b.price - a.price);
+    }
+    if (sortMode === "name") {
+      return visibleProducts.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return visibleProducts;
+  }
+
+  const renderCollection = () => {
+    const visibleProducts = getVisibleProducts(category);
+
+    if (visibleProducts.length === 0) {
+      const noResults = document.createElement("p");
+      noResults.className = "no-results";
+      noResults.textContent = "No products found. Try another word.";
+      collectionGrid.replaceChildren(noResults);
+    } else {
+      collectionGrid.replaceChildren(
+        ...visibleProducts.map((product) => {
         const card = document.createElement("article");
         const image = document.createElement("img");
         const name = document.createElement("h3");
@@ -103,7 +133,12 @@ if (collectionGrid) {
         image.insertAdjacentHTML("beforebegin", saleBadgeHTML(product));
         return card;
       })
-    );
+      );
+    }
+
+    if (resultsCount) {
+      resultsCount.textContent = `${visibleProducts.length} ${visibleProducts.length === 1 ? "product" : "products"}`;
+    }
 
     initReveal();
   };
@@ -114,11 +149,26 @@ if (collectionGrid) {
         filterButton.classList.remove("is-active");
       });
       button.classList.add("is-active");
-      renderCollection(button.dataset.type);
+      activeType = button.dataset.type;
+      renderCollection();
     });
   });
 
-  renderCollection("all");
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      searchText = searchInput.value;
+      renderCollection();
+    });
+  }
+
+  if (sortSelect) {
+    sortSelect.addEventListener("change", () => {
+      sortMode = sortSelect.value;
+      renderCollection();
+    });
+  }
+
+  renderCollection();
 }
 
 const newArrivalsGrid = document.getElementById("new-arrivals-grid");
