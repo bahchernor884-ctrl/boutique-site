@@ -101,8 +101,9 @@ if (featuredGrid) {
         const price = document.createElement("p");
         const link = document.createElement("a");
 
-        card.className = "product-card";
+        card.className = isSoldOut(product) ? "product-card is-soldout" : "product-card";
         card.insertAdjacentHTML("afterbegin", heartHTML(product));
+        card.insertAdjacentHTML("afterbegin", soldOutBadgeHTML(product));
         image.src = product.image;
         image.alt = product.name;
         name.textContent = product.name;
@@ -175,8 +176,9 @@ if (collectionGrid) {
         const price = document.createElement("p");
         const link = document.createElement("a");
 
-        card.className = "product-card";
+        card.className = isSoldOut(product) ? "product-card is-soldout" : "product-card";
         card.insertAdjacentHTML("afterbegin", heartHTML(product));
+        card.insertAdjacentHTML("afterbegin", soldOutBadgeHTML(product));
         image.src = product.image;
         image.alt = product.name;
         name.textContent = product.name;
@@ -247,8 +249,9 @@ if (newArrivalsGrid) {
           const price = document.createElement("p");
           const link = document.createElement("a");
 
-          card.className = "product-card";
+          card.className = isSoldOut(product) ? "product-card is-soldout" : "product-card";
           card.insertAdjacentHTML("afterbegin", heartHTML(product));
+          card.insertAdjacentHTML("afterbegin", soldOutBadgeHTML(product));
           badge.className = "new-badge";
           badge.textContent = "New";
           image.src = product.image;
@@ -302,6 +305,14 @@ if (productNameElement) {
     productNameElement.textContent = product.name;
     productPrice.innerHTML = priceHTML(product);
     productImage.insertAdjacentHTML("beforebegin", saleBadgeHTML(product));
+    if (isSoldOut(product)) {
+      productImage.parentElement.insertAdjacentHTML("afterbegin", soldOutBadgeHTML(product));
+      const addToCartButton = document.getElementById("add-to-cart-btn");
+      const orderNowButton = document.getElementById("order-now-btn");
+      addToCartButton.disabled = true;
+      addToCartButton.textContent = "Sold out";
+      orderNowButton.textContent = "Ask when it is back on WhatsApp";
+    }
     productDescription.textContent = product.description;
     sizeSelect.replaceChildren(
       ...product.sizes.map((size) => {
@@ -416,6 +427,15 @@ if (orderNowBtn) {
     const product = products.find((item) => String(item.id) === id);
     if (!product) return;
 
+    if (isSoldOut(product)) {
+      window.open(
+        `https://wa.me/${72497013}?text=${encodeURIComponent(`Hello VELORA Boutique, will ${product.name} be back in stock?`)}`,
+        "_blank",
+        "noopener"
+      );
+      return;
+    }
+
     const size = document.getElementById("size-select").value;
     const quantity = Math.max(1, Number(document.getElementById("quantity-input").value) || 1);
     const total = product.price * quantity;
@@ -519,7 +539,8 @@ function renderWishlistPage() {
   grid.innerHTML = items
     .map(
       (p) => `
-    <article class="product-card">
+    <article class="product-card${isSoldOut(p) ? " is-soldout" : ""}">
+      ${soldOutBadgeHTML(p)}
       ${saleBadgeHTML(p)}
       ${heartHTML(p)}
       <img src="${p.image}" alt="${p.name}">

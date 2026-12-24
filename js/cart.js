@@ -144,6 +144,7 @@ function addToCart(productId, size, quantity) {
 
   if (
     !product ||
+     isSoldOut(product) ||
     !product.sizes.includes(size) ||
     !Number.isInteger(amount) ||
     amount < 1
@@ -313,7 +314,14 @@ function renderCart() {
       renderCart();
     });
 
-    info.append(name, size, price, quantityLabel, quantityInput, lineTotal, removeButton);
+    if (isSoldOut(product)) {
+      const soldOutNote = document.createElement("p");
+      soldOutNote.className = "soldout-note";
+      soldOutNote.textContent = "This item is now sold out. Please remove it.";
+      info.append(name, size, price, soldOutNote, quantityLabel, quantityInput, lineTotal, removeButton);
+    } else {
+      info.append(name, size, price, quantityLabel, quantityInput, lineTotal, removeButton);
+    }
     row.append(image, info);
     cartItemsElement.append(row);
   });
@@ -396,6 +404,18 @@ if (whatsappOrderButton) {
     const cart = getCart();
     const deliveryTown = townSelect ? townSelect.value : "";
     const paymentMethod = paymentSelect ? paymentSelect.value : "";
+    const productList = getProducts();
+
+    if (cart.some((item) => {
+      const product = productList.find(
+        (currentProduct) => String(currentProduct.id) === String(item.productId)
+      );
+      return product && isSoldOut(product);
+    })) {
+      orderError.textContent = "Some items are sold out. Please remove them to continue.";
+      orderError.hidden = false;
+      return;
+    }
 
     if (!deliveryTown) {
       orderError.textContent = "Please choose your delivery area";
@@ -416,7 +436,6 @@ if (whatsappOrderButton) {
       return;
     }
 
-    const productList = getProducts();
     const itemLines = cart.map((item, index) => {
       const product = productList.find(
         (currentProduct) => String(currentProduct.id) === String(item.productId)

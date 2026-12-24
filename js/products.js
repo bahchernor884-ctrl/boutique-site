@@ -52,6 +52,7 @@ const products = [
     description: "A polished classic offers versatile style for special days and evenings.",
     sizes: ["S", "M", "L", "XL"],
     type: "clothing",
+    soldOut: true,
     isNew: false
   },
   {
@@ -96,6 +97,7 @@ const products = [
     description: "A distinctive patterned shirt brings personality to your weekend style.",
     sizes: ["S", "M", "L", "XL"],
     type: "clothing",
+     soldOut: true,
     isNew: false
   },
   {
@@ -120,6 +122,7 @@ const products = [
     description: "A smart-fitting shirt keeps your look sharp from work to dinner.",
     sizes: ["S", "M", "L", "XL"],
     type: "clothing",
+     soldOut: true,
     isNew: false
   },
   {
@@ -131,6 +134,7 @@ const products = [
     description: "Upgrade your every day rotation with this effortless men's casual outfit.",
     sizes: ["S", "M", "L", "XL"],
     type: "clothing",
+    soldOut: true,
     isNew: false
 },
 {
@@ -142,6 +146,7 @@ const products = [
     description: "Effortless, comfortable and always on point.",
     sizes: ["S", "M", "L", "XL"],
     type: "clothing",
+    soldOut: true,
     isNew: false
 },
   {
@@ -164,6 +169,7 @@ const products = [
     description: "A structured leather tote brings refined utility to everyday city carry.",
     sizes: ["One Size"],
     type: "bags",
+     soldOut: true,
     isNew: false
   },
   {
@@ -187,6 +193,7 @@ const products = [
     description: "A spacious travel holdall combines polished design with generous everyday storage.",
     sizes: ["One Size"],
     type: "bags",
+     soldOut: true,
     isNew: true
   },
   {
@@ -220,6 +227,7 @@ const products = [
     description: "Classic leather loafers deliver timeless style with an effortlessly polished finish.",
     sizes: ["40", "41", "42", "43", "44"],
     type: "shoes",
+     soldOut: true,
     isNew: true
   },
   {
@@ -231,6 +239,7 @@ const products = [
     description: "Elegant penny loafers pair refined detailing with all-day versatility.",
     sizes: ["40", "41", "42", "43", "44"],
     type: "shoes",
+     soldOut: true,
     isNew: false
   },
   {
@@ -507,6 +516,14 @@ function saleBadgeHTML(product) {
     return `<span class="sale-badge">-${percent}%</span>`;
   }
   return "";
+}
+
+function isSoldOut(product) {
+  return product.soldOut === true;
+}
+
+function soldOutBadgeHTML(product) {
+  return isSoldOut(product) ? `<span class="soldout-badge">Sold out</span>` : "";
 }
 
 
