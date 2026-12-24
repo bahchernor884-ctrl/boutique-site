@@ -1418,6 +1418,21 @@ body:has(.contact-form-section) main {
   right: 58px;
 }
 
+/* ===== SAVED ITEMS PAGE ===== */
+.wishlist-empty {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.wishlist-empty .button {
+  margin: 16px 6px 0;
+}
+
+/* the HTML "hidden" attribute must win over any display rule */
+.cart-count[hidden] {
+  display: none;
+}
+
 /* ===== PAGE LOADER ===== */
 .page-loader {
   position: fixed;

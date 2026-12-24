@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Items | VELORA Boutique</title>
+  <meta name="description" content="VELORA Boutique: luxury fashion and lifestyle in Sierra Leone with nationwide delivery.">
+  <link rel="icon" type="image/png" href="images/velorafavicon/velorafavicon.png">
+  <script>try { if (sessionStorage.getItem("velora-seen")) document.documentElement.classList.add("no-loader"); } catch (e) {}</script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <p class="loader-welcome">Welcome to</p>
+    <div class="loader-brand">VELORA</div>
+    <p class="loader-tagline">Wear Your Confidence.</p>
+    <p class="loader-description">Luxury minimalist fashion for every day, delivered across Sierra Leone. Order easily on WhatsApp.</p>
+    <div class="loader-ring"></div>
+  </div>
+
+  <!-- Header section -->
+  <header class="site-header">
+    <a class="site-logo" href="index.html">VELORA</a>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="men.html">Men</a>
+      <a href="women.html">Women</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="wishlist.html">Saved</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main>
+  <section class="page-banner" aria-labelledby="wishlist-heading">
+    <h1 id="wishlist-heading">Saved Items</h1>
+    <p>The pieces you love, all in one place.</p>
+  </section>
+
+  <section aria-label="Saved items">
+    <p id="wishlist-empty" class="wishlist-empty" hidden>
+      You haven't saved anything yet. Tap the heart on any product to keep it here.<br>
+      <a class="button" href="women.html">Shop Women</a>
+      <a class="button" href="men.html">Shop Men</a>
+    </p>
+
+    <div id="wishlist-grid" class="product-grid"></div>
+  </section>
+</main>
+
+  <!-- Footer section -->
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="men.html">Men</a>
+      <a href="women.html">Women</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="wishlist.html">Saved</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+    <a class="whatsapp-link" href="https://wa.me/?text=Hello%20VELORA%20Boutique">Contact us on WhatsApp</a>
+    <p class="copyright">&copy; 2026 VELORA Boutique. All rights reserved.</p>
+  </footer>
+
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

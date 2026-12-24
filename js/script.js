@@ -48,6 +48,9 @@ document.addEventListener("click", (event) => {
   heart.classList.toggle("is-saved", nowSaved);
   heart.setAttribute("aria-pressed", String(nowSaved));
   heart.textContent = nowSaved ? "♥" : "♡";
+
+  updateWishlistCount();
+  renderWishlistPage();
 });
 
 const productNameElement = document.getElementById("product-name");
@@ -488,3 +491,48 @@ if (pageLoader) {
 
   pageLoader.addEventListener("click", hideLoader); // tap anywhere to skip
 }
+
+// ===== SAVED ITEMS: header counter and page =====
+function updateWishlistCount() {
+  const link = document.querySelector('#site-nav a[href="wishlist.html"]');
+  if (!link) return;
+
+  let badge = link.querySelector(".wishlist-count");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "cart-count wishlist-count";
+    link.append(badge);
+  }
+
+  const count = getWishlist().length;
+  badge.textContent = String(count);
+  badge.hidden = count === 0;
+}
+
+function renderWishlistPage() {
+  const grid = document.getElementById("wishlist-grid");
+  if (!grid) return;
+
+  const saved = getWishlist();
+  const items = products.filter((p) => saved.includes(p.id));
+
+  grid.innerHTML = items
+    .map(
+      (p) => `
+    <article class="product-card">
+      ${saleBadgeHTML(p)}
+      ${heartHTML(p)}
+      <img src="${p.image}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p class="product-price">${priceHTML(p)}</p>
+      <a class="button product-button" href="products.html?id=${p.id}">View Details</a>
+    </article>`
+    )
+    .join("");
+
+  const emptyMessage = document.getElementById("wishlist-empty");
+  if (emptyMessage) emptyMessage.hidden = items.length > 0;
+}
+
+updateWishlistCount();
+renderWishlistPage();
