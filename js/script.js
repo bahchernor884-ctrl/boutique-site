@@ -323,6 +323,7 @@ if (productNameElement) {
       })
     );
     document.title = `${product.name} | VELORA Boutique`;
+    renderRelatedProducts(product);
 
     const category = String(product.category).toLowerCase();
     if (category === "men" || category === "women") {
@@ -557,3 +558,34 @@ function renderWishlistPage() {
 
 updateWishlistCount();
 renderWishlistPage();
+
+// ===== YOU MAY ALSO LIKE =====
+function productCardHTML(p) {
+  return `
+    <article class="product-card${isSoldOut(p) ? " is-soldout" : ""}">
+      ${soldOutBadgeHTML(p)}
+      ${saleBadgeHTML(p)}
+      ${heartHTML(p)}
+      <img src="${p.image}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p class="product-price">${priceHTML(p)}</p>
+      <a class="button product-button" href="products.html?id=${p.id}">View Details</a>
+    </article>`;
+}
+
+function renderRelatedProducts(current) {
+  const grid = document.getElementById("related-grid");
+  if (!grid) return;
+
+  const others = products.filter(
+    (p) => p.id !== current.id && p.category === current.category && !isSoldOut(p)
+  );
+  const sameType = others.filter((p) => p.type === current.type);
+  const otherTypes = others.filter((p) => p.type !== current.type);
+  const picks = [...sameType, ...otherTypes].slice(0, 4);
+
+  grid.innerHTML = picks.map(productCardHTML).join("");
+  grid.closest(".related-section").hidden = picks.length === 0;
+
+  if (typeof initReveal === "function") initReveal();
+}

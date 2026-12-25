@@ -1621,3 +1621,22 @@ button:disabled,
   text-align: center;
   padding: 40px 0;
 }
+
+/* ===== YOU MAY ALSO LIKE ===== */
+.related-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 40px;
+}
+
+.related-section h2 {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .related-section {
+    padding: 48px 20px;
+  }
+}
